@@ -7,14 +7,29 @@ import './Modal.css';
 export default function Modal() {
     return (
         <ModalContextConsumer>
-            {({ modalVisible }) => (
-                modalVisible && (
-                    <div className='modal'>
-                        <ModalContainer></ModalContainer>
-                        <ModalButtonContainer></ModalButtonContainer>
-                    </div>
-                )
-            )}
+            {({ modalVisible, selectedCard, columns }) => {
+                let cardTitle = '';
+                if (
+                    selectedCard &&
+                    columns &&
+                    columns[selectedCard.columnIndex] &&
+                    columns[selectedCard.columnIndex].cards &&
+                    columns[selectedCard.columnIndex].cards[selectedCard.cardIndex]
+                ) {
+                    cardTitle = columns[selectedCard.columnIndex].cards[selectedCard.cardIndex].title;
+                }
+                return (
+                    modalVisible && cardTitle && (
+                        <div className='modal'>
+                            <section className='modal-content'>
+                                <h2 className='card-title'>{cardTitle}</h2>
+                                <ModalContainer/>
+                            </section>
+                            <ModalButtonContainer/>
+                        </div>
+                    )
+                );
+            }}
         </ModalContextConsumer>
     );
 }

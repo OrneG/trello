@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import initialColumns from 'columns';
 
-const ModalContext = React.createContext();
+export const ModalContext = React.createContext();
 
 export default function ModalContextProvider({ children }) {
     const [modalVisible, setModalVisible] = useState(false);
     const [description, setDescription] = useState('');
     const [comment, setComment] = useState('');
     const [comments, setComments] = useState([]);
-    const [cards, setCards] = useState([]);
+    const [columns, setColumns] = useState(initialColumns);
+    const [selectedCard, setSelectedCard] = useState(null);
 
     const toggleModal = () => {
         setModalVisible(!modalVisible);
@@ -24,21 +25,53 @@ export default function ModalContextProvider({ children }) {
 
     const addComment = () => {
         const newComment = {
-            id: uuid(),
             text: comment,
         }
         setComments([...comments, newComment]);
         setComment('');
     }
 
-    const addCardDescription = () => {
-        const newDescription = {
-            id: uuid(),
-            text: description,
+    const updateCardDescription = (desc) => {
+        if (!selectedCard) return;
+        const { columnIndex, cardIndex } = selectedCard;
+        setColumns(prevColumns => prevColumns.map((col, ci) => {
+            if (ci !== columnIndex) return col;
+            return {
+                ...col,
+                cards: col.cards.map((card, caIdx) =>
+                    caIdx === cardIndex ? { ...card, text: desc } : card
+                )
+            };
+        }));
+    };
+
+    const getSelectedCardTags = () => {
+        if (!selectedCard) return [];
+        const { columnIndex, cardIndex } = selectedCard;
+        if (columns[columnIndex] && columns[columnIndex].cards[cardIndex]) {
+            return columns[columnIndex].cards[cardIndex].tags || [];
         }
-        setCards([...cards, newDescription]);
-        setDescription('');
-    }
+        return [];
+    };
+
+    const toggleCardTag = (tagName) => {
+        if (!selectedCard) return;
+        const { columnIndex, cardIndex } = selectedCard;
+        const currentTags = getSelectedCardTags();
+        const newTags = currentTags.includes(tagName)
+            ? currentTags.filter(tag => tag !== tagName)
+            : [...currentTags, tagName];
+        
+        setColumns(prevColumns => prevColumns.map((col, ci) => {
+            if (ci !== columnIndex) return col;
+            return {
+                ...col,
+                cards: col.cards.map((card, caIdx) =>
+                    caIdx === cardIndex ? { ...card, tags: newTags } : card
+                )
+            };
+        }));
+    };
 
     return (
         <ModalContext.Provider
@@ -47,11 +80,17 @@ export default function ModalContextProvider({ children }) {
                 description,
                 comment,
                 comments,
+                columns,
+                setColumns,
                 toggleModal,
-                addCardDescription,
                 addNewDescription,
                 addNewComment,
-                addComment
+                addComment,
+                selectedCard,
+                setSelectedCard,
+                updateCardDescription,
+                getSelectedCardTags,
+                toggleCardTag
             }}>
             {children}
         </ModalContext.Provider>

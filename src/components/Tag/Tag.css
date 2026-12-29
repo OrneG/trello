@@ -1,22 +1,60 @@
+.big-tag, .card-tag, .small-tag {
+  border-radius: 8px;
+  color: var(--lighter-grey);
+  font-weight: bold;
+}
+
+.card-tag {
+  height: 12px;
+  width: 28px;
+  color: transparent;
+}
+
 .small-tag {
-  height: 15px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  &.selected {
+    box-shadow: inset 0 0 4px 2px var(--black-transparenty);
+    transform: scale(1.02);
+  }
 }
 
 .big-tag {
   display: flex;
   align-items: center;
   height: 40px;
-  width: 86%;
+  width: 92%;
+  padding: 0 10px;
+  margin: 4px;
 
   &:hover {
     border-left: rgba(0, 0, 0, 0.219) 6px solid;
   }
 }
 
-.big-tag, .small-tag {
-  margin: 5px;
-  border-radius: 5px;
-  color: white;
-  padding: 0 10px;
-  font-weight: bold;
-} 
+.funcional {
+  background-color: var(--tag-f)
+}
+
+.maquetado {
+  background-color: var(--tag-m)
+}
+
+.desarrollo {
+  background-color: var(--tag-des)
+}
+
+.diseño {
+  background-color: var(--tag-di)
+}
+
+.bugs {
+  background-color: var(--tag-b)
+}

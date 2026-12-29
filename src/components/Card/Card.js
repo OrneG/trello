@@ -3,19 +3,21 @@ import Tag, { TAG_TYPES } from 'components/Tag/Tag';
 import { ModalContextConsumer } from 'components/Contexts/ModalContext';
 import './Card.css';
 
-export default function Card({ tags, title, text }) {
+export default function Card({ tags, title, text, columnIndex, cardIndex }) {
     return (
         <ModalContextConsumer>
-            {({ toggleModal }) => (
+            {({ toggleModal, setSelectedCard }) => (
                 <>
                     <div className='card'
-                        onClick={toggleModal}>
+                        onClick={() => {
+                            setSelectedCard({ columnIndex, cardIndex });
+                            toggleModal();
+                        }}>
                         <div className='tags'>
                             {tags.map(tag => <Tag
-                                key={tag.id}
-                                name={tag.name}
-                                type={TAG_TYPES.SMALL}
-                                color={tag.color} />)}
+                                key={tag}
+                                text={tag}
+                                type={TAG_TYPES.CARD}/>)}
                         </div>
                         <p className='card-title'>{title}</p>
                         <p className='card-text'>{text}</p>

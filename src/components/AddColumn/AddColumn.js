@@ -3,7 +3,7 @@ import Button, { BUTTON_TYPES } from 'components/Button/Button';
 import { faPlus, faTimes } from '@fortawesome/free-solid-svg-icons';
 import './AddColumn.css';
 
-export default function AddColumn({ onChange, onClick, value }) {
+export default function AddColumn({ onChange, onClick, onKeyDown, value }) {
     const [visible, setVisible] = useState(false);
 
     const toggle = () => {
@@ -20,10 +20,11 @@ export default function AddColumn({ onChange, onClick, value }) {
                     type='text'
                     placeholder='Ingrese el título de la lista...'
                     onChange={onChange}
+                    onKeyDown={onKeyDown}
                     value={value}></input>
                 <div className='add-column-buttons'>
                     <div onClick={onClick}>
-                        <Button classType={BUTTON_TYPES.GREEN} text='Agregar'></Button>
+                        <Button classType={BUTTON_TYPES.GREEN} text='Add'></Button>
                     </div>
                     <div onClick={toggle}>
                         <Button classType={BUTTON_TYPES.SQUARE} icon={faTimes}></Button>
@@ -33,7 +34,7 @@ export default function AddColumn({ onChange, onClick, value }) {
             <div>
                 {!visible && (
                     <div onClick={toggle}>
-                        <Button classType={BUTTON_TYPES.COLUMN} text='Agregar columna' icon={faPlus}></Button>
+                        <Button classType={BUTTON_TYPES.COLUMN} text='Add Column' icon={faPlus}></Button>
                     </div>
                 )}
             </div>

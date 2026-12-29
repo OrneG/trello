@@ -2,6 +2,9 @@
   "name": "trello-clone",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.5.1",
     "@fortawesome/free-brands-svg-icons": "^6.5.1",
@@ -17,7 +20,11 @@
     "nth-check": "^2.1.1",
     "postcss": "^8.4.31",
     "css-select": "^4.3.0",
-    "svgo": "^3.0.2"
+    "svgo": "^3.0.2",
+    "domutils": "^4.1.0"
+  },
+  "overrides": {
+    "domutils": "^4.1.0"
   },
   "scripts": {
     "start": "react-scripts start",
